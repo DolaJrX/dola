@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather-resistant UAV | Ahmad Ahmouda</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303080e'/%3E%3Cpath fill='%2379edff' d='M4 49L26 12h10L15 49zm17 0l20-34 19 34H48l-7-14-8 14z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>
+if(location.hostname === 'dolajrx.github.io'){
+ const tracker=document.createElement('script');
+ tracker.src='https://cloud.umami.is/script.js';
+ tracker.dataset.websiteId='9e8f9ec4-aaa3-4d01-b38c-76e7b1f4410b';
+ tracker.defer=true;
+ document.head.append(tracker);
+}
+</script>
+<meta name="description" content="A drone I designed, built and tested for harsh weather. Watch the 20-second flight test in falling snow.">
+<style>
+.flight{min-height:calc(100svh - 78px);padding-block:clamp(125px,15vh,185px) clamp(55px,7vh,100px)}
+.flight-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);grid-template-areas:'intro film' 'notes film';column-gap:5vw;max-width:1300px;margin:auto}
+.flight-intro{grid-area:intro;align-self:end}
+.flight-intro .kicker{margin-top:clamp(34px,6vh,74px)}
+.flight h1{font-size:clamp(3.55rem,6.65vw,7.3rem);line-height:.98;margin:.25em 0 .28em -.05em;letter-spacing:-.069em}
+.flight h1 span{display:block}
+.flight .lead{max-width:36ch;line-height:1.48;font-size:clamp(1.13rem,1.53vw,1.55rem);color:#d2dfeb}
+.flight-notes{grid-area:notes;max-width:54ch;margin-top:clamp(27px,4.2vh,50px);padding-top:clamp(22px,3.8vh,37px);border-top:1px solid var(--line)}
+.flight-notes h2{font-size:clamp(1.6rem,2.1vw,2.4rem);letter-spacing:-.045em;margin-bottom:.55em}
+.flight-notes p{line-height:1.62;text-wrap:pretty}
+.flight-notes p+p{margin-top:.85em}
+.film{grid-area:film;align-self:center;justify-self:center;width:min(100%,max(304px,37svh),430px);margin:0}
+.screen{position:relative;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#081526;box-shadow:0 12px 70px #188cde16}
+.poster,.poster img,.screen iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;object-fit:cover}
+.poster:focus-visible{outline-offset:-5px}
+.poster:before{position:absolute;inset:0;content:'';z-index:1;background:linear-gradient(180deg,#06112352,transparent 26%,transparent 53%,#051020d9)}
+.timecode,.watch{position:absolute;z-index:2;display:flex;align-items:center}
+.timecode{right:18px;top:18px;background:#040d1bd1;padding:5px 10px;border-radius:5px;color:white;font:.77rem var(--mono);letter-spacing:.055em}
+.watch{bottom:6%;left:0;right:0;gap:12px;justify-content:center;letter-spacing:-.025em;font-size:1.06rem;font-weight:500;color:white}
+.watch svg{width:49px;transition:color .25s}
+.poster:hover svg,.poster:focus-visible svg{color:var(--a)}
+.film figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:15px;color:#bccad9;font-size:.88rem}
+.film figcaption a{color:var(--a);display:inline-flex;align-items:center;gap:5px}
+.film figcaption a:hover{text-decoration:underline}
+@media(max-width:760px){
+ .flight{padding-top:138px}
+ .flight-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'intro' 'film' 'notes';max-width:520px}
+ .flight h1{font-size:clamp(2rem,11.8vw,4.6rem);margin-block:.33em .38em}
+ .flight .lead{font-size:1.12rem}
+ .film{margin-top:30px;width:min(100%,356px)}
+ .flight-notes{max-width:none}
+}
+.flight-grid{align-items:center}
+.flight-notes{align-self:start;margin-top:30px}
+.flight-notes .tag{margin-bottom:14px}
+.flight-notes p{font-size:1.04rem}
+.flight-notes .iconlink{margin-top:20px;color:var(--a)}
+.flight-notes .iconlink:hover{color:white}
+.film figcaption{font-size:.84rem}
+.report{max-width:1300px;margin:clamp(50px,7vw,100px) auto 0}
+.jump{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 24px;padding:24px 0;border-top:1px solid var(--line);font-size:1rem;color:#c4cdda}
+.chapter{border-top:1px solid var(--line);padding-block:clamp(56px,6.6vw,112px);display:grid;grid-template-columns:34% minmax(0,1fr);column-gap:7%;scroll-margin-top:12px}
+.chapter .tag{gap:12px}
+.chapter .tag:before{content:'';height:1px;width:28px;background:var(--a)}
+.chapter h2{font-size:clamp(2rem,3.55vw,4.2rem);line-height:1.08;letter-spacing:-.055em;margin-top:17px;text-wrap:balance}
+.chapter h3{margin:1.5em 0 .58em;font-size:clamp(1.38rem,2vw,2rem);font-weight:500;letter-spacing:-.036em}
+.chapter h3:first-child{margin-top:0}
+.copy{max-width:69ch}
+.chapter p,.chapter dd{font-size:clamp(1.045rem,1.22vw,1.23rem);line-height:1.65;text-wrap:pretty;color:#bbc6d5}
+.chapter .standfirst{font-size:clamp(1.35rem,1.85vw,2rem);line-height:1.36;letter-spacing:-.03em;color:#f7f9ff}
+.chapter p+p{margin-top:1em}
+.decisions{margin:2em 0 0}
+.decisions div{border-top:1px solid var(--line);display:grid;grid-template-columns:24% auto;padding:1.3em 0;gap:12px}
+.decisions dt{font-weight:500;color:var(--a);font-size:1.1rem}
+.decisions dd{margin:0}
+.decisions div:last-child{padding-bottom:0}
+.calculation{border:1px solid #78dfff36;border-radius:14px;background:radial-gradient(ellipse at 75% 4%,#0a2238,#050e18 75%);padding:clamp(17px,2.4vw,36px);margin-top:32px}
+.calculation p{font-size:1rem}
+.equation{display:flex;gap:.45em;justify-content:center;align-items:center;margin:32px auto;font:italic clamp(1.28rem,2.3vw,2.25rem) Georgia,serif;color:#f4fdff}
+.equation sub{font-size:.59em}
+.fraction{display:grid;text-align:center;gap:6px}
+.fraction span:first-child{padding:0 6px 6px;border-bottom:1px solid #dae9f6}
+.experiment{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+.experiment label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500}
+.experiment output{font:1.15rem var(--mono);color:var(--a)}
+.experiment input{display:block;width:100%;margin:8px 0;accent-color:var(--a);height:34px;cursor:pointer}
+#assumption{font-size:.9rem}
+.bars{display:grid;gap:5px;margin:1.35em 0 1em}
+.bars span{height:6px;background:#a5bbd555;border-radius:4px}
+#ratioBar{background:var(--a)}
+#change{color:white}
+table{width:100%;border-collapse:collapse;line-height:1.52}
+th,td{text-align:left;padding:17px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{padding-right:20px;width:40%;font-weight:500}
+th+th{width:auto}
+thead th{font:500 .78rem var(--mono);color:var(--a);letter-spacing:.08em;text-transform:uppercase}
+td{color:#bdcada}
+.gallery .copy{align-self:end}
+.frames{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,36px);margin-top:38px}
+.frames a{display:block}
+.frames a>span{display:block;position:relative;overflow:hidden;border-radius:10px}
+.frames img{display:block;width:100%;height:auto;aspect-ratio:1.35;object-fit:cover}
+.frames small,.frames a>span:after{position:absolute;background:#03101ddd;color:white;padding:5px 9px;border-radius:5px;font: .8rem var(--mono)}
+.frames small{left:14px;bottom:14px}
+.frames a>span:after{content:'+';font:1.4rem/1 Arial;top:14px;right:14px;border-radius:50%;padding:6px 10px}
+.frames a:hover>span:after{background:var(--a);color:#03101d}
+.frames strong{display:block;font-size:clamp(1.25rem,1.7vw,1.8rem);font-weight:500;letter-spacing:-.04em;margin:19px 0 4px}
+.frames p{font-size:1rem}
+#lessons{padding-bottom:32px}
+#lessons .pill{margin-top:32px}
+#viewer{width:min(94vw,540px);max-height:95svh;background:#06111e;color:white;border:1px solid #ffffff36;border-radius:16px;padding:12px 18px 22px}
+#viewer::backdrop{background:#01040aeb}
+#viewer img{display:block;width:100%;height:min(61svh,710px);object-fit:contain;background:#03070c;border-radius:8px}
+.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:6px 12px}
+.gallery-controls button{border:1px solid #ffffff36;border-radius:50%;width:44px;height:44px;font-size:1.4rem;flex:none}
+.gallery-controls button:hover{border-color:var(--a)}
+#viewer strong{font-weight:500;text-align:center;font-size:1.2rem;letter-spacing:-.02em}
+#viewer p{font-size:1rem;text-align:center}
+@media(max-width:760px){
+ .report{max-width:520px}
+ .chapter{grid-template-columns:minmax(0,1fr);gap:25px;padding-block:48px}
+ .chapter h2{margin-top:10px;font-size:clamp(2rem,8vw,3rem);text-wrap:initial}
+ .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 15px;font-size:.96rem}
+ .jump a{padding:8px 0}
+ .frames{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:0}
+ .frames strong{margin-top:12px}
+ .decisions div{display:block}
+ .decisions dt{margin-bottom:10px}
+ table{font-size:.94rem}
+ th{padding-right:10px}
+ .film figcaption{font-size:.8rem}
+ .flight-intro .kicker{margin-top:32px}
+}
+</style>
+</head>
+<body id="top">
+<header class="shell">
+<a class="brand" href="index.html" aria-label="Home"><svg viewBox="0 0 72 42" fill="currentColor" aria-hidden="true"><path d="M0 39 23 3h12L12 39zM20 39 43 3h8l21 36H59L47 17 33 39z"/><path fill="var(--a)" d="m41 39 6-10 6 10z"/></svg></a>
+<nav aria-label="Main">
+<a href="index.html">Home</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="research.html">Research</a>
+<a href="about.html">About &amp; Contact</a>
+</nav>
+<a href="about.html#contact" class="pill" id="talk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Let's talk</a>
+</header>
+<main class="shell catalog flight">
+  <div class="flight-grid">
+    <div class="flight-intro">
+      <a href="aerospace.html#drone" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path transform="rotate(180 12 12)" d="M2 12h19m-8-8 8 8-8 8"/></svg> Aerospace Engineering</a>
+      <div class="kicker">01 &nbsp; Startup project</div>
+      <h1><span>Harsh-weather</span> drone</h1>
+      <p class="lead">A startup asked me to build a drone that could fly in harsh weather. I took it from concept to prototype and tested it in falling snow.</p>
+    </div>
+    <figure class="film">
+      <div class="screen" id="screen">
+        <a class="poster" id="play" href="https://youtube.com/shorts/70967XKuyqk" target="_blank" rel="noopener" aria-label="Play the drone flight test on YouTube">
+          <img width="480" height="848" src="drone-flight.jpg" alt="A small drone above the treeline with snow falling in front of the trees">
+          <span class="timecode">00:20</span>
+          <span class="watch">
+            <svg viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><circle cx="25" cy="25" r="24"/><path fill="#04111e" d="M21 16v18l14-9z"/></svg>
+            Play flight test
+          </span>
+        </a>
+      </div>
+      <figcaption>02 &nbsp; Flight test
+        <a id="youtube" href="https://youtube.com/shorts/70967XKuyqk" target="_blank" rel="noopener">Watch on YouTube
+          <svg width="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+        </a>
+      </figcaption>
+    </figure>
+    <section class="flight-notes">
+      <h2>The brief</h2>
+      <p>The aircraft had to carry its own weather protection and still have enough thrust to climb and manoeuvre. About eight seconds into the flight, look just above the treeline to see the drone against the grey sky.</p>
+      <a class="iconlink" href="#challenge">Explore the engineering <span aria-hidden="true">&#8595;</span></a>
+    </section>
+  </div>
+  <div class="report">
+    <div class="jump" aria-label="Case study sections" role="navigation">
+      <a href="#challenge">Challenge</a><a href="#design">Design</a><a href="#role">My role</a><a href="#testing">Results</a><a href="#gallery">Gallery</a><a href="#lessons">Lessons</a>
+    </div>
+
+    <section class="chapter" id="challenge">
+      <div><span class="tag">03</span><h2>Engineering challenge</h2></div>
+      <div class="copy">
+        <p class="standfirst">How can I protect the electronics from melting snow while keeping enough thrust in reserve to manoeuvre?</p>
+        <p>Snow makes this a practical design problem. A cover can keep melting snow away from the electronics, but it adds mass and can restrict cooling. The protection, airframe and power system have to work together.</p>
+        <dl class="decisions">
+          <div><dt>Moisture</dt><dd>Water can follow cables into an enclosure. A protective design has to account for connectors and cable openings as well as exposed circuit boards.</dd></div>
+          <div><dt>Cold</dt><dd>A cold battery can deliver less power under load. A useful cold-weather test would track voltage during take-off and compare it with a flight in milder conditions.</dd></div>
+          <div><dt>Wind</dt><dd>To hold position in a crosswind, a multirotor tilts. Some thrust then acts sideways, so the aircraft needs more total thrust to maintain altitude.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="chapter" id="design">
+      <div><span class="tag">04</span><h2>Design and development</h2></div>
+      <div class="copy">
+        <h3>Airframe and layout</h3>
+        <p>The opening frame shows the battery strapped across the top of the drone. The pack is easy to reach there, but its position also matters for balance. Moving it shifts the centre of gravity and changes how the motors share the load.</p>
+        <h3>Materials and protection</h3>
+        <p>A protective cover needs enough stiffness to hold its shape without adding unnecessary weight. For this layout, the important details are where the battery leads enter the frame, how air reaches the electronics and which parts need to remain accessible between flights.</p>
+        <h3>Propulsion and power</h3>
+        <p>One way to compare design options is to calculate the maximum thrust-to-weight ratio. In a level hover, thrust balances weight. The difference between hover thrust and maximum thrust is what remains for climbing and correcting disturbances.</p>
+        <div class="calculation">
+          <div class="tag">Thrust-to-weight ratio</div>
+          <div class="equation" role="math" aria-label="Maximum thrust divided by weight equals the number of motors times maximum thrust per motor, divided by mass times gravitational acceleration">
+            <span>T<sub>max</sub> / W</span> <span>=</span> <span class="fraction"><span>N × T<sub>motor</sub></span><span>m × g</span></span>
+          </div>
+          <p>For <i>N</i> identical motors, <i>T</i><sub>motor</sub> is the maximum thrust of each motor with its propeller. <i>m</i> is the total flight mass and <i>g</i> is gravitational acceleration.</p>
+          <div class="experiment">
+            <label for="mass">Added mass from protection <output id="addition" for="mass">10%</output></label>
+            <input id="mass" type="range" min="0" max="30" step="1" value="10" aria-describedby="assumption">
+            <p id="assumption">Illustrative calculation only. Maximum thrust stays constant.</p>
+            <div class="bars" aria-hidden="true"><span></span><span id="ratioBar" style="width:90.91%"></span></div>
+            <p id="change" aria-live="polite">With 10% more mass, the thrust-to-weight ratio drops by 9.1%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="role">
+      <div><span class="tag">05</span><h2>My contribution</h2></div>
+      <div class="copy">
+        <p class="standfirst">I took the project from the startup’s initial brief to a flying prototype.</p>
+        <p>I worked across the mechanical design, component selection, assembly and integration of the electronics. I also tested the assembled drone outdoors. Working on both the build and the flight test meant I could follow the consequences of a design decision all the way to the field.</p>
+        <p>The battery is a good example. Its capacity affects potential flight time, its weight affects thrust requirements and its mounting position affects balance. All three decisions belong together.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="testing">
+      <div><span class="tag">06</span><h2>Testing and results</h2></div>
+      <div class="copy">
+        <p class="standfirst">The prototype lifted off from a field case, flew low over the grass and climbed above the treeline in falling snow.</p>
+        <p>The 20-second recording captures that sequence. It provides visual evidence of flight during snowfall. Establishing an operating limit would require repeated flights with recorded weather conditions and onboard measurements.</p>
+        <h3>What I would measure next</h3>
+        <table>
+          <thead><tr><th scope="col">Question</th><th scope="col">Measurements</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">How well does it hold position?</th><td>Position and altitude error alongside wind speed and direction.</td></tr>
+            <tr><th scope="row">How does cold affect endurance?</th><td>Battery temperature, voltage, current and usable flight time over the same route.</td></tr>
+            <tr><th scope="row">Where does water get in?</th><td>Exposure time, precipitation and post-flight inspection of connectors and electronics.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="chapter gallery" id="gallery">
+      <div><span class="tag">07</span><h2>Technical gallery</h2></div>
+      <div class="copy"><p>Three frames from the flight test. Select a frame to see the full view.</p></div>
+      <div class="frames">
+        <a href="drone-launch.jpg">
+          <span><img src="drone-launch.jpg" loading="lazy" width="480" height="848" alt="Drone on a black field case with the battery secured on top" style="object-position:50% 59%"><small>00:00</small></span>
+          <strong>Before take-off</strong><p>The straps hold the battery on top of the frame, with the power leads visible on the left.</p>
+        </a>
+        <a href="drone-takeoff.jpg">
+          <span><img src="drone-takeoff.jpg" loading="lazy" width="480" height="848" alt="The drone lifting clear of the case above the grass" style="object-position:50% 51%"><small>00:01</small></span>
+          <strong>Lift-off</strong><p>The gap above the case shows the drone in free flight.</p>
+        </a>
+        <a href="drone-flight.jpg">
+          <span><img src="drone-flight.jpg" loading="lazy" width="480" height="848" alt="Drone in the grey sky with falling snow visible against the trees" style="object-position:50% 43%"><small>00:08</small></span>
+          <strong>Above the trees</strong><p>The drone stands out against the sky. Snowflakes are visible against the darker trees.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="chapter" id="lessons">
+      <div><span class="tag">08</span><h2>Lessons learned</h2></div>
+      <div class="copy">
+        <p class="standfirst">The most useful lesson was learning to turn “harsh weather” into a set of testable questions.</p>
+        <p>A drone can fly through a snow shower and still face very different challenges after prolonged exposure. I would separate the next test programme into short, repeatable flights and longer exposure tests, changing one condition at a time.</p>
+        <p>I would start with a dry-weather reference flight, then compare identical manoeuvres in colder conditions. Matching flight logs to video timestamps would let me see how much extra power or control input each manoeuvre required.</p>
+        <a class="pill" href="aerospace.html">All aerospace projects <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div>
+  <dialog id="viewer" aria-labelledby="frameTitle">
+    <div class="gallery-controls">
+      <span class="tag" id="counter"></span>
+      <button type="button" aria-label="Close gallery" id="dismiss" autofocus>×</button>
+    </div>
+    <img id="enlarged" alt="">
+    <div class="gallery-controls">
+      <button type="button" aria-label="Previous frame" id="previous">←</button>
+      <strong id="frameTitle" aria-live="polite"></strong>
+      <button type="button" aria-label="Next frame" id="next">→</button>
+    </div>
+    <p id="frameText"></p>
+  </dialog>
+</main>
+<script>
+// On a local file YouTube cannot verify the embedding website. Keep the direct link there.
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const play = document.getElementById('play');
+  play.setAttribute('aria-label', 'Play the drone flight test on this page');
+  play.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.title = 'Harsh-weather drone flight test in snowfall';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.src = 'https://www.youtube-nocookie.com/embed/70967XKuyqk?playsinline=1&autoplay=1&rel=0';
+    play.replaceWith(player);
+    player.focus();
+  });
+}
+</script>
+<footer class="shell between"><span id="credit"></span><a href="#top">Back to top</a></footer>
+<script>
+const mass = document.getElementById('mass');
+function updateRatio() {
+  const x = Number(mass.value);
+  const fraction = 100 / (100 + x);
+  document.getElementById('addition').textContent = x + '%';
+  document.getElementById('ratioBar').style.width = (fraction * 100) + '%';
+  document.getElementById('change').textContent = x ?
+    'With ' + x + '% more mass, the thrust-to-weight ratio drops by ' + ((1 - fraction) * 100).toFixed(1) + '%.' :
+    'Without added mass, the thrust-to-weight ratio stays the same.';
+}
+mass.addEventListener('input', updateRatio);
+updateRatio();
+
+const viewer = document.getElementById('viewer');
+const frames = Array.from(document.querySelectorAll('.frames a'));
+let active = 0;
+function showFrame(index) {
+  active = (index + frames.length) % frames.length;
+  const item = frames[active], image = document.getElementById('enlarged');
+  image.src = item.href;
+  image.alt = item.querySelector('img').alt;
+  document.getElementById('frameTitle').textContent = item.querySelector('strong').textContent;
+  document.getElementById('frameText').textContent = item.querySelector('p').textContent;
+  document.getElementById('counter').textContent = (active + 1) + ' / ' + frames.length + '   ·   ' + item.querySelector('small').textContent;
+}
+frames.forEach((frame, i) => frame.addEventListener('click', event => {
+  if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  showFrame(i);
+  viewer.showModal();
+}));
+document.getElementById('previous').onclick = () => showFrame(active - 1);
+document.getElementById('next').onclick = () => showFrame(active + 1);
+document.getElementById('dismiss').onclick = () => viewer.close();
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showFrame(active - 1);
+  if (event.key === 'ArrowRight') showFrame(active + 1);
+});
+viewer.addEventListener('click', event => {
+  if (event.target !== viewer) return;
+  const r = viewer.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) viewer.close();
+});
+</script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+
+</body>
+</html>

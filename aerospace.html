@@ -15,6 +15,20 @@ if(location.hostname === 'dolajrx.github.io'){
  document.head.append(tracker);
 }
 </script>
+<style>
+.flight-cover{position:relative;display:block;aspect-ratio:1.88;overflow:hidden;border-radius:10px;background:#0a1a29}
+.flight-cover img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+.flight-cover:before,.flight-cover:after{content:'';position:absolute;inset:0;pointer-events:none}
+.flight-cover:before{background:linear-gradient(180deg,#06162e26,transparent 50%,#030f22ba)}
+.flight-cover:after{inset:48.5% auto auto 48%;transform:translate(-50%,-50%);width:18%;aspect-ratio:1.48;
+ background:linear-gradient(white,white) top left,linear-gradient(white,white) top right,linear-gradient(white,white) bottom left,linear-gradient(white,white) bottom right;
+ background-repeat:no-repeat;background-size:16% 1.5px;border-inline:1.5px solid white;
+ clip-path:polygon(0 0,100% 0,100% 22%,92% 22%,92% 78%,100% 78%,100% 100%,0 100%,0 78%,8% 78%,8% 22%,0 22%)}
+.flight-cover span{position:absolute;bottom:15px;left:18px;display:flex;align-items:center;gap:8px;font:500 .8rem var(--mono);letter-spacing:.04em}
+.flight-cover svg{width:14px;color:var(--a)}
+.flight-entry{align-items:center}
+.flight-entry h2 a:hover{color:var(--a)}
+</style>
 </head>
 <body id="top">
 <header class="shell">
@@ -31,7 +45,20 @@ if(location.hostname === 'dolajrx.github.io'){
 <div class="shell catalog subject">
 <a href="projects.html" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path transform="rotate(180 12 12)" d="M2 12h19m-8-8 8 8-8 8"/></svg>All projects</a>
 <h1>Aerospace Engineering</h1>
-<div id="subject" data-field="aerospace"></div>
+<div id="subject" data-field="aerospace">
+  <article class="flight-entry" id="drone">
+    <a class="flight-cover" href="drone.html" aria-label="Open the harsh-weather drone project">
+      <img src="drone-flight.jpg" width="480" height="848" alt="Drone flying above a line of trees in falling snow">
+      <span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1l11 7-11 7Z"/></svg>00:20</span>
+    </a>
+    <div>
+      <span class="tag">Flight testing</span>
+      <h2><a href="drone.html">Harsh-weather drone</a></h2>
+      <p>A startup asked me to design and build a drone for harsh weather. Explore the design trade-offs and watch the prototype take off in falling snow.</p>
+      <a class="pill" href="drone.html">View project <svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+    </div>
+  </article>
+</div>
 </div>
 </main>
 <footer class="shell between"><span id="credit"></span><a href="#top">Back to top</a></footer>
