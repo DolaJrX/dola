@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weather-resistant UAV | Ahmad Ahmouda</title>
+<title>Development of a Weather-Resistant UAV | Ahmad Ahmouda</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303080e'/%3E%3Cpath fill='%2379edff' d='M4 49L26 12h10L15 49zm17 0l20-34 19 34H48l-7-14-8 14z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script>
@@ -68,11 +68,11 @@ if(location.hostname === 'dolajrx.github.io'){
 .chapter p,.chapter dd{font-size:clamp(1.045rem,1.22vw,1.23rem);line-height:1.65;text-wrap:pretty;color:#bbc6d5}
 .chapter .standfirst{font-size:clamp(1.35rem,1.85vw,2rem);line-height:1.36;letter-spacing:-.03em;color:#f7f9ff}
 .chapter p+p{margin-top:1em}
-.decisions{margin:2em 0 0}
-.decisions div{border-top:1px solid var(--line);display:grid;grid-template-columns:24% auto;padding:1.3em 0;gap:12px}
-.decisions dt{font-weight:500;color:var(--a);font-size:1.1rem}
-.decisions dd{margin:0}
-.decisions div:last-child{padding-bottom:0}
+
+
+
+
+
 .calculation{border:1px solid #78dfff36;border-radius:14px;background:radial-gradient(ellipse at 75% 4%,#0a2238,#050e18 75%);padding:clamp(17px,2.4vw,36px);margin-top:32px}
 .calculation p{font-size:1rem}
 .equation{display:flex;gap:.45em;justify-content:center;align-items:center;margin:32px auto;font:italic clamp(1.28rem,2.3vw,2.25rem) Georgia,serif;color:#f4fdff}
@@ -94,41 +94,66 @@ th{padding-right:20px;width:40%;font-weight:500}
 th+th{width:auto}
 thead th{font:500 .78rem var(--mono);color:var(--a);letter-spacing:.08em;text-transform:uppercase}
 td{color:#bdcada}
-.gallery .copy{align-self:end}
-.frames{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,36px);margin-top:38px}
-.frames a{display:block}
-.frames a>span{display:block;position:relative;overflow:hidden;border-radius:10px}
-.frames img{display:block;width:100%;height:auto;aspect-ratio:1.35;object-fit:cover}
-.frames small,.frames a>span:after{position:absolute;background:#03101ddd;color:white;padding:5px 9px;border-radius:5px;font: .8rem var(--mono)}
-.frames small{left:14px;bottom:14px}
-.frames a>span:after{content:'+';font:1.4rem/1 Arial;top:14px;right:14px;border-radius:50%;padding:6px 10px}
-.frames a:hover>span:after{background:var(--a);color:#03101d}
-.frames strong{display:block;font-size:clamp(1.25rem,1.7vw,1.8rem);font-weight:500;letter-spacing:-.04em;margin:19px 0 4px}
-.frames p{font-size:1rem}
+
+
+
+
+
+
+
+
+
+
+
 #lessons{padding-bottom:32px}
 #lessons .pill{margin-top:32px}
-#viewer{width:min(94vw,540px);max-height:95svh;background:#06111e;color:white;border:1px solid #ffffff36;border-radius:16px;padding:12px 18px 22px}
-#viewer::backdrop{background:#01040aeb}
-#viewer img{display:block;width:100%;height:min(61svh,710px);object-fit:contain;background:#03070c;border-radius:8px}
-.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:6px 12px}
-.gallery-controls button{border:1px solid #ffffff36;border-radius:50%;width:44px;height:44px;font-size:1.4rem;flex:none}
-.gallery-controls button:hover{border-color:var(--a)}
-#viewer strong{font-weight:500;text-align:center;font-size:1.2rem;letter-spacing:-.02em}
-#viewer p{font-size:1rem;text-align:center}
+
+
+
+
+
+
+
+
 @media(max-width:760px){
  .report{max-width:520px}
  .chapter{grid-template-columns:minmax(0,1fr);gap:25px;padding-block:48px}
  .chapter h2{margin-top:10px;font-size:clamp(2rem,8vw,3rem);text-wrap:initial}
  .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 15px;font-size:.96rem}
  .jump a{padding:8px 0}
- .frames{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:0}
- .frames strong{margin-top:12px}
- .decisions div{display:block}
- .decisions dt{margin-bottom:10px}
+
+
+
+
  table{font-size:.94rem}
  th{padding-right:10px}
  .film figcaption{font-size:.8rem}
  .flight-intro .kicker{margin-top:32px}
+}
+
+.flight h1{font-size:clamp(2.7rem,5.25vw,5.9rem);line-height:1.04;letter-spacing:-.06em;text-wrap:balance}
+.flight-intro .kicker{margin-top:30px}
+.flight-notes{max-width:62ch}
+.facts{margin:0;display:grid;grid-template-columns: minmax(7em,27%) 1fr;gap:12px 16px}
+.facts dt{color:var(--a);font-weight:500}
+.facts dd{margin:0;color:#d4deea}
+.chapter ul{padding-left:1.25em;color:#bbc6d5;font-size:clamp(1.045rem,1.22vw,1.23rem);line-height:1.6;margin:1em 0}
+.chapter li+li{margin-top:.45em}
+.chapter li::marker{color:var(--a)}
+.copy table{margin-bottom:1.7em}
+#specifications{scroll-margin-top:28px}
+#specifications + table th{width:60%}
+#specifications + table th+th{width:40%}
+#specifications + table td{color:#c7d7e8}
+#specifications + table tbody tr:first-child td{color:var(--a)}
+#specifications + table tbody tr:first-child{background:#77ecff07}
+@media(max-width:760px){
+ .flight h1{font-size:clamp(2rem,9.3vw,3.8rem)}
+ .flight-grid{grid-template-areas:'intro' 'notes' 'film'}
+ .facts{font-size:.96rem;grid-template-columns:6em 1fr;gap:10px 12px}
+ .jump{font-size:clamp(.79rem,3.65vw,.96rem);column-gap:7px}
+ .copy th,.copy td{overflow-wrap:anywhere}
+ thead th{letter-spacing:.04em;font-size:.7rem}
 }
 </style>
 </head>
@@ -147,9 +172,9 @@ td{color:#bdcada}
   <div class="flight-grid">
     <div class="flight-intro">
       <a href="aerospace.html#drone" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path transform="rotate(180 12 12)" d="M2 12h19m-8-8 8 8-8 8"/></svg> Aerospace Engineering</a>
-      <div class="kicker">01 &nbsp; Startup project</div>
-      <h1><span>Harsh-weather</span> drone</h1>
-      <p class="lead">A startup asked me to build a drone that could fly in harsh weather. I took it from concept to prototype and tested it in falling snow.</p>
+      <div class="kicker">Startup project</div>
+      <h1>Development of a Weather-Resistant UAV</h1>
+      <p class="lead">Design, development and experimental flight testing of an unmanned aerial vehicle for adverse weather conditions.</p>
     </div>
     <figure class="film">
       <div class="screen" id="screen">
@@ -162,45 +187,90 @@ td{color:#bdcada}
           </span>
         </a>
       </div>
-      <figcaption>02 &nbsp; Flight test
+      <figcaption>Flight test
         <a id="youtube" href="https://youtube.com/shorts/70967XKuyqk" target="_blank" rel="noopener">Watch on YouTube
           <svg width="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
         </a>
       </figcaption>
     </figure>
-    <section class="flight-notes">
-      <h2>The brief</h2>
-      <p>The aircraft had to carry its own weather protection and still have enough thrust to climb and manoeuvre. About eight seconds into the flight, look just above the treeline to see the drone against the grey sky.</p>
-      <a class="iconlink" href="#challenge">Explore the engineering <span aria-hidden="true">&#8595;</span></a>
+    <section class="flight-notes" aria-label="Project details">
+      <dl class="facts">
+        <dt>Project type</dt><dd>Startup development project</dd>
+        <dt>Discipline</dt><dd>Aerospace Engineering</dd>
+        <dt>Role</dt><dd>UAV Design and Development Engineer</dd>
+        <dt>Scope</dt><dd>Full project lifecycle, from concept to flight testing</dd>
+      </dl>
+      <a class="iconlink" href="#overview">Read the project overview <span aria-hidden="true">↓</span></a>
     </section>
   </div>
   <div class="report">
     <div class="jump" aria-label="Case study sections" role="navigation">
-      <a href="#challenge">Challenge</a><a href="#design">Design</a><a href="#role">My role</a><a href="#testing">Results</a><a href="#gallery">Gallery</a><a href="#lessons">Lessons</a>
+      <a href="#challenge">Challenges</a><a href="#design">Design</a><a href="#role">My role</a><a href="#testing">Results</a><a href="#specifications">Specifications</a><a href="#lessons">Lessons</a>
     </div>
-
-    <section class="chapter" id="challenge">
-      <div><span class="tag">03</span><h2>Engineering challenge</h2></div>
+    <section class="chapter" id="overview">
+      <div><span class="tag">01</span><h2>Project overview</h2></div>
       <div class="copy">
-        <p class="standfirst">How can I protect the electronics from melting snow while keeping enough thrust in reserve to manoeuvre?</p>
-        <p>Snow makes this a practical design problem. A cover can keep melting snow away from the electronics, but it adds mass and can restrict cooling. The protection, airframe and power system have to work together.</p>
-        <dl class="decisions">
-          <div><dt>Moisture</dt><dd>Water can follow cables into an enclosure. A protective design has to account for connectors and cable openings as well as exposed circuit boards.</dd></div>
-          <div><dt>Cold</dt><dd>A cold battery can deliver less power under load. A useful cold-weather test would track voltage during take-off and compare it with a flight in milder conditions.</dd></div>
-          <div><dt>Wind</dt><dd>To hold position in a crosswind, a multirotor tilts. Some thrust then acts sideways, so the aircraft needs more total thrust to maintain altitude.</dd></div>
-        </dl>
+        <p class="standfirst">This project was developed for a startup seeking an unmanned aerial vehicle (UAV) capable of operating under challenging weather conditions.</p>
+        <p>The primary objective was to develop a functional drone that could maintain reliable flight performance while exposed to environmental conditions that typically restrict conventional drone operations.</p>
+        <p>I was responsible for the complete development process, including conceptual design, mechanical design, component selection, manufacturing, assembly, system integration and experimental flight testing.</p>
+        <p>The project combined aerospace engineering principles, mechanical design, electronics and practical experimentation to transform an initial concept into a functional flying prototype.</p>
       </div>
     </section>
-
+    <section class="chapter" id="demonstration">
+      <div><span class="tag">02</span><h2>Flight demonstration</h2></div>
+      <div class="copy">
+        <h3>Experimental flight testing under snowfall</h3>
+        <p>The footage demonstrates the developed UAV operating outdoors during snowfall. The flight provides a qualitative demonstration of the prototype’s behaviour under adverse environmental conditions.</p>
+        <a class="iconlink" href="#screen" style="color:var(--a);margin-top:20px">View flight video ↑</a>
+      </div>
+    </section>
+    <section class="chapter" id="challenge">
+      <div><span class="tag">03</span><h2>Engineering challenges</h2></div>
+      <div class="copy">
+        <p>Developing a weather-resistant UAV introduced several interconnected engineering challenges.</p>
+        <table aria-label="Engineering challenges">
+          <thead><tr><th scope="col">Challenge</th><th scope="col">Engineering consideration</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Moisture and snowfall</th><td>Protecting sensitive electronic components against water ingress.</td></tr>
+            <tr><th scope="row">Low temperatures</th><td>Maintaining battery performance and electronic reliability.</td></tr>
+            <tr><th scope="row">Wind disturbances</th><td>Maintaining flight stability and controllability.</td></tr>
+            <tr><th scope="row">Structural integrity</th><td>Ensuring sufficient structural strength while minimising weight.</td></tr>
+            <tr><th scope="row">Thermal management</th><td>Balancing environmental protection with adequate electronic cooling.</td></tr>
+            <tr><th scope="row">Power consumption</th><td>Maintaining sufficient endurance despite additional protective components.</td></tr>
+          </tbody>
+        </table>
+        <p>One of the main engineering trade-offs was balancing environmental protection, structural weight and aerodynamic performance.</p>
+        <p>Additional protection increases the overall mass of the aircraft, which influences the required thrust, energy consumption and available flight time.</p>
+      </div>
+    </section>
     <section class="chapter" id="design">
       <div><span class="tag">04</span><h2>Design and development</h2></div>
       <div class="copy">
-        <h3>Airframe and layout</h3>
-        <p>The opening frame shows the battery strapped across the top of the drone. The pack is easy to reach there, but its position also matters for balance. Moving it shifts the centre of gravity and changes how the motors share the load.</p>
-        <h3>Materials and protection</h3>
-        <p>A protective cover needs enough stiffness to hold its shape without adding unnecessary weight. For this layout, the important details are where the battery leads enter the frame, how air reaches the electronics and which parts need to remain accessible between flights.</p>
-        <h3>Propulsion and power</h3>
-        <p>One way to compare design options is to calculate the maximum thrust-to-weight ratio. In a level hover, thrust balances weight. The difference between hover thrust and maximum thrust is what remains for climbing and correcting disturbances.</p>
+        <h3>4.1 Conceptual design</h3>
+        <p>The development process began by translating the startup’s operational requirements into engineering design objectives.</p>
+        <ul>
+          <li>Resistance to adverse environmental conditions.</li>
+          <li>Structural strength and low weight.</li>
+          <li>Flight stability and manoeuvrability.</li>
+          <li>Accessibility for maintenance and repairs.</li>
+          <li>Efficient integration of mechanical and electronic components.</li>
+        </ul>
+        <h3>4.2 Mechanical and CAD design</h3>
+        <p>The mechanical design focused on developing a lightweight structure capable of accommodating the propulsion system, electronics, battery and protective components.</p>
+        <p>Particular attention was given to component placement, centre of gravity, structural rigidity and the accessibility of internal systems.</p>
+        <p>The design process involved iterative modifications to improve component integration and manufacturability.</p>
+        <h3>4.3 Propulsion and power system</h3>
+        <p>The propulsion system was an important part of the development process because the aircraft required sufficient thrust to accommodate its structural mass and additional environmental protection.</p>
+        <p>The selection process considered the following factors.</p>
+        <ul>
+          <li>Motor characteristics.</li>
+          <li>Propeller dimensions.</li>
+          <li>Electronic speed controllers (ESCs).</li>
+          <li>Battery capacity and voltage.</li>
+          <li>Thrust-to-weight ratio.</li>
+          <li>Expected power consumption.</li>
+        </ul>
+        <p>The fundamental relationship considered during propulsion sizing was the thrust-to-weight ratio.</p>
         <div class="calculation">
           <div class="tag">Thrust-to-weight ratio</div>
           <div class="equation" role="math" aria-label="Maximum thrust divided by weight equals the number of motors times maximum thrust per motor, divided by mass times gravitational acceleration">
@@ -215,77 +285,100 @@ td{color:#bdcada}
             <p id="change" aria-live="polite">With 10% more mass, the thrust-to-weight ratio drops by 9.1%.</p>
           </div>
         </div>
+        <h3>4.4 Environmental protection</h3>
+        <p>Environmental protection was a central aspect of the project.</p>
+        <p>The design aimed to reduce the exposure of sensitive electronic components to moisture, snow and other environmental factors while maintaining adequate thermal management.</p>
+        <p>Special consideration was given to the protection of electrical connections, internal electronics and exposed components.</p>
+        <h3>4.5 Electronics and system integration</h3>
+        <p>The integration stage involved assembling the mechanical and electrical subsystems into a complete operational aircraft.</p>
+        <p>This included the integration and configuration of the flight controller, propulsion system, power distribution system, communication equipment and onboard sensors.</p>
+        <p>Ground checks and system verification were essential before proceeding to outdoor flight testing.</p>
       </div>
     </section>
-
     <section class="chapter" id="role">
       <div><span class="tag">05</span><h2>My contribution</h2></div>
       <div class="copy">
-        <p class="standfirst">I took the project from the startup’s initial brief to a flying prototype.</p>
-        <p>I worked across the mechanical design, component selection, assembly and integration of the electronics. I also tested the assembled drone outdoors. Working on both the build and the flight test meant I could follow the consequences of a design decision all the way to the field.</p>
-        <p>The battery is a good example. Its capacity affects potential flight time, its weight affects thrust requirements and its mounting position affects balance. All three decisions belong together.</p>
+        <p class="standfirst">I was responsible for the entire technical development of the UAV, covering both engineering design and practical implementation.</p>
+        <ul>
+          <li>Requirements analysis and conceptual development.</li>
+          <li>Mechanical design and CAD modelling.</li>
+          <li>Material and component selection.</li>
+          <li>Propulsion system selection.</li>
+          <li>Manufacturing and prototyping.</li>
+          <li>Electrical and electronic integration.</li>
+          <li>Flight controller configuration and calibration.</li>
+          <li>Environmental protection.</li>
+          <li>Ground and flight testing.</li>
+          <li>Troubleshooting and iterative design improvements.</li>
+        </ul>
+        <p>Working across the entire development lifecycle provided me with practical experience in multidisciplinary engineering and independent technical decision-making.</p>
       </div>
     </section>
-
     <section class="chapter" id="testing">
       <div><span class="tag">06</span><h2>Testing and results</h2></div>
       <div class="copy">
-        <p class="standfirst">The prototype lifted off from a field case, flew low over the grass and climbed above the treeline in falling snow.</p>
-        <p>The 20-second recording captures that sequence. It provides visual evidence of flight during snowfall. Establishing an operating limit would require repeated flights with recorded weather conditions and onboard measurements.</p>
-        <h3>What I would measure next</h3>
-        <table>
-          <thead><tr><th scope="col">Question</th><th scope="col">Measurements</th></tr></thead>
+        <h3>Ground testing</h3>
+        <p>Before conducting flight experiments, the prototype underwent preliminary checks to evaluate mechanical assembly, electrical connections, motor operation and control system functionality.</p>
+        <h3>Experimental flight testing</h3>
+        <p>Outdoor flight testing was conducted to evaluate the aircraft’s behaviour under real environmental conditions, including snowfall.</p>
+        <ul>
+          <li>Take-off and landing behaviour.</li>
+          <li>Hovering stability.</li>
+          <li>Response to control inputs.</li>
+          <li>Behaviour under environmental disturbances.</li>
+          <li>Reliability of electronic and propulsion systems.</li>
+        </ul>
+        <h3>Results</h3>
+        <p>The prototype demonstrated its ability to perform outdoor flight during snowfall, establishing a functional proof of concept for the startup’s initial objective.</p>
+        <p>Further quantitative testing would be necessary to establish the aircraft’s complete operational envelope and environmental resistance limits.</p>
+        <h3 id="specifications">Technical specifications</h3>
+        <table aria-label="Technical specifications">
+          <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">How well does it hold position?</th><td>Position and altitude error alongside wind speed and direction.</td></tr>
-            <tr><th scope="row">How does cold affect endurance?</th><td>Battery temperature, voltage, current and usable flight time over the same route.</td></tr>
-            <tr><th scope="row">Where does water get in?</th><td>Exposure time, precipitation and post-flight inspection of connectors and electronics.</td></tr>
+            <tr><th scope="row">UAV configuration</th><td>To be confirmed</td></tr>
+            <tr><th scope="row">Total take-off mass</th><td>—</td></tr>
+            <tr><th scope="row">Frame material</th><td>—</td></tr>
+            <tr><th scope="row">Motors</th><td>—</td></tr>
+            <tr><th scope="row">Propellers</th><td>—</td></tr>
+            <tr><th scope="row">Flight controller</th><td>—</td></tr>
+            <tr><th scope="row">Battery</th><td>—</td></tr>
+            <tr><th scope="row">Maximum flight time</th><td>—</td></tr>
+            <tr><th scope="row">Operating temperature</th><td>—</td></tr>
+            <tr><th scope="row">Wind resistance</th><td>—</td></tr>
+            <tr><th scope="row">Environmental protection method</th><td>—</td></tr>
           </tbody>
         </table>
       </div>
     </section>
-
-    <section class="chapter gallery" id="gallery">
-      <div><span class="tag">07</span><h2>Technical gallery</h2></div>
-      <div class="copy"><p>Three frames from the flight test. Select a frame to see the full view.</p></div>
-      <div class="frames">
-        <a href="drone-launch.jpg">
-          <span><img src="drone-launch.jpg" loading="lazy" width="480" height="848" alt="Drone on a black field case with the battery secured on top" style="object-position:50% 59%"><small>00:00</small></span>
-          <strong>Before take-off</strong><p>The straps hold the battery on top of the frame, with the power leads visible on the left.</p>
-        </a>
-        <a href="drone-takeoff.jpg">
-          <span><img src="drone-takeoff.jpg" loading="lazy" width="480" height="848" alt="The drone lifting clear of the case above the grass" style="object-position:50% 51%"><small>00:01</small></span>
-          <strong>Lift-off</strong><p>The gap above the case shows the drone in free flight.</p>
-        </a>
-        <a href="drone-flight.jpg">
-          <span><img src="drone-flight.jpg" loading="lazy" width="480" height="848" alt="Drone in the grey sky with falling snow visible against the trees" style="object-position:50% 43%"><small>00:08</small></span>
-          <strong>Above the trees</strong><p>The drone stands out against the sky. Snowflakes are visible against the darker trees.</p>
-        </a>
-      </div>
-    </section>
-
     <section class="chapter" id="lessons">
-      <div><span class="tag">08</span><h2>Lessons learned</h2></div>
+      <div><span class="tag">07</span><h2>Lessons learned</h2></div>
       <div class="copy">
-        <p class="standfirst">The most useful lesson was learning to turn “harsh weather” into a set of testable questions.</p>
-        <p>A drone can fly through a snow shower and still face very different challenges after prolonged exposure. I would separate the next test programme into short, repeatable flights and longer exposure tests, changing one condition at a time.</p>
-        <p>I would start with a dry-weather reference flight, then compare identical manoeuvres in colder conditions. Matching flight logs to video timestamps would let me see how much extra power or control input each manoeuvre required.</p>
+        <p class="standfirst">This project provided valuable experience in translating operational requirements into a functional engineering prototype.</p>
+        <p>One of the most important lessons was understanding how individual design decisions influence the entire aircraft. Changes in structural design affect mass distribution, propulsion requirements, power consumption and flight performance.</p>
+        <p>The project also strengthened my understanding of the following areas.</p>
+        <ul>
+          <li>Multidisciplinary system integration.</li>
+          <li>Engineering trade-offs and optimisation.</li>
+          <li>Practical manufacturing limitations.</li>
+          <li>Environmental protection of electronic systems.</li>
+          <li>Experimental validation and troubleshooting.</li>
+          <li>Iterative prototype development.</li>
+          <li>Independent engineering project management.</li>
+        </ul>
+        <h3>Future improvements</h3>
+        <ul>
+          <li>Computational fluid dynamics (CFD) analysis.</li>
+          <li>Structural optimisation using finite element analysis (FEA).</li>
+          <li>Quantitative wind resistance testing.</li>
+          <li>Controlled low-temperature experiments.</li>
+          <li>Flight telemetry analysis.</li>
+          <li>Battery performance modelling.</li>
+          <li>Environmental protection testing.</li>
+        </ul>
         <a class="pill" href="aerospace.html">All aerospace projects <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </div>
-  <dialog id="viewer" aria-labelledby="frameTitle">
-    <div class="gallery-controls">
-      <span class="tag" id="counter"></span>
-      <button type="button" aria-label="Close gallery" id="dismiss" autofocus>×</button>
-    </div>
-    <img id="enlarged" alt="">
-    <div class="gallery-controls">
-      <button type="button" aria-label="Previous frame" id="previous">←</button>
-      <strong id="frameTitle" aria-live="polite"></strong>
-      <button type="button" aria-label="Next frame" id="next">→</button>
-    </div>
-    <p id="frameText"></p>
-  </dialog>
 </main>
 <script>
 // On a local file YouTube cannot verify the embedding website. Keep the direct link there.
@@ -321,36 +414,6 @@ function updateRatio() {
 mass.addEventListener('input', updateRatio);
 updateRatio();
 
-const viewer = document.getElementById('viewer');
-const frames = Array.from(document.querySelectorAll('.frames a'));
-let active = 0;
-function showFrame(index) {
-  active = (index + frames.length) % frames.length;
-  const item = frames[active], image = document.getElementById('enlarged');
-  image.src = item.href;
-  image.alt = item.querySelector('img').alt;
-  document.getElementById('frameTitle').textContent = item.querySelector('strong').textContent;
-  document.getElementById('frameText').textContent = item.querySelector('p').textContent;
-  document.getElementById('counter').textContent = (active + 1) + ' / ' + frames.length + '   ·   ' + item.querySelector('small').textContent;
-}
-frames.forEach((frame, i) => frame.addEventListener('click', event => {
-  if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  showFrame(i);
-  viewer.showModal();
-}));
-document.getElementById('previous').onclick = () => showFrame(active - 1);
-document.getElementById('next').onclick = () => showFrame(active + 1);
-document.getElementById('dismiss').onclick = () => viewer.close();
-viewer.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft') showFrame(active - 1);
-  if (event.key === 'ArrowRight') showFrame(active + 1);
-});
-viewer.addEventListener('click', event => {
-  if (event.target !== viewer) return;
-  const r = viewer.getBoundingClientRect();
-  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) viewer.close();
-});
 </script>
 <script src="content.js"></script>
 <script src="site.js"></script>
